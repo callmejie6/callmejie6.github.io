@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文章标题 | callmejie6</title>
+<meta name="description" content="一句话摘要。">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF" id="meta-theme">
+<script>
+(() => {
+  const root = document.documentElement;
+  try {
+    const theme = localStorage.getItem('inkling-blog-theme');
+    const dark = theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'dark' : 'light';
+    document.getElementById('meta-theme').setAttribute('content', dark ? '#121316' : '#FFFFFF');
+    const lang = localStorage.getItem('inkling-blog-lang');
+    if (lang === 'en' || lang === 'zh') {
+      root.dataset.lang = lang;
+      root.lang = lang === 'en' ? 'en' : 'zh-CN';
+    }
+  } catch {
+    root.dataset.theme = 'light';
+  }
+})();
+</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body id="top">
+<main class="ar-page">
+
+  <div class="ar-head">
+    <div class="ar-crumb">
+      <b><a href="../">callmejie6</a></b>
+      <span>›</span>
+      <span data-i18n="zh">文章</span>
+      <span data-i18n="en">Writing</span>
+    </div>
+
+    <div class="ar-eyebrow">
+      <time datetime="2026-12-01">2026.12</time>
+      <div class="ar-controls">
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 18 18" aria-hidden="true"><path d="M14.8 11.1A6.1 6.1 0 0 1 6.9 3.2a6.1 6.1 0 1 0 7.9 7.9Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="3.6"/><path d="M9 1.5v2M9 14.5v2M1.5 9h2M14.5 9h2M3.7 3.7l1.4 1.4M12.9 12.9l1.4 1.4M14.3 3.7l-1.4 1.4M5.1 12.9l-1.4 1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <span class="theme-label" data-i18n="zh">深色</span>
+          <span class="theme-label" data-i18n="en">Dark</span>
+        </button>
+        <div class="ar-lang" role="group" aria-label="Language">
+          <button type="button" data-set-lang="zh" aria-pressed="true">中文</button>
+          <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+
+    <h1>
+      <span data-i18n="zh">文章标题<span class="en-sub">English title</span></span>
+      <span data-i18n="en">English title</span>
+    </h1>
+
+    <p class="ar-standfirst" data-i18n="zh">一句话说清这篇文章讲什么。</p>
+    <p class="ar-standfirst" data-i18n="en">One sentence on what this post is about.</p>
+
+    <div class="ar-authors">
+      <span class="avatar" aria-hidden="true">C</span>
+      <span data-i18n="zh">作者 <a href="https://github.com/callmejie6">callmejie6</a></span>
+      <span data-i18n="en">By <a href="https://github.com/callmejie6">callmejie6</a></span>
+    </div>
+  </div>
+
+  <aside class="ar-toc" aria-label="Contents">
+    <ol>
+      <li><a href="#part-1" class="active"><span data-i18n="zh">第一节</span><span data-i18n="en">Part one</span></a></li>
+      <li><a href="#part-2"><span data-i18n="zh">第二节</span><span data-i18n="en">Part two</span></a></li>
+    </ol>
+  </aside>
+
+  <div class="ar-main">
+
+    <h2 id="part-1">
+      <span data-i18n="zh">第一节标题</span>
+      <span data-i18n="en">Part one heading</span>
+    </h2>
+
+    <p data-i18n="zh">正文段落。行内代码写作 <code>code</code>，链接写作 <a href="#ref-1">作者, 2026</a>。</p>
+    <p data-i18n="en">Body paragraph. Inline code looks like <code>code</code>; links look like <a href="#ref-1">Author, 2026</a>.</p>
+
+    <pre><code>print("hello")</code></pre>
+
+    <figure class="viz">
+      <p class="viz-h" data-i18n="zh">图 1：图题</p>
+      <p class="viz-h" data-i18n="en">Figure 1: Caption title</p>
+      <div class="fig-box">
+        <svg viewBox="0 0 680 80" role="img" aria-label="Example figure">
+          <rect x="10" y="20" width="200" height="40" rx="4" fill="var(--paper-2)" stroke="var(--rule)"/>
+          <rect x="240" y="20" width="200" height="40" rx="4" fill="var(--tint)" stroke="var(--accent)"/>
+          <text x="340" y="45" font-size="12" text-anchor="middle" fill="var(--tint-ink)" font-family="ui-monospace, monospace">SVG uses theme colors</text>
+        </svg>
+      </div>
+      <figcaption data-i18n="zh">图注。</figcaption>
+      <figcaption data-i18n="en">Figure note.</figcaption>
+    </figure>
+
+    <h2 id="part-2">
+      <span data-i18n="zh">第二节标题</span>
+      <span data-i18n="en">Part two heading</span>
+    </h2>
+
+    <div class="ar-table-wrap">
+      <h4 data-i18n="zh">表 1：表题</h4>
+      <h4 data-i18n="en">Table 1: Title</h4>
+      <table>
+        <thead><tr><th>Method</th><th class="n">Score</th></tr></thead>
+        <tbody>
+          <tr><td>Baseline</td><td class="n">1.00</td></tr>
+          <tr class="hl"><td>Ours</td><td class="n">1.23</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3><span data-i18n="zh">参考文献</span><span data-i18n="en">References</span></h3>
+    <ol class="refs">
+      <li id="ref-1">Author (2026), <a href="https://example.com" target="_blank" rel="noopener">Title</a>.</li>
+    </ol>
+
+  </div>
+
+  <footer class="ar-foot">
+    <span>© 2026 callmejie6</span>
+    <div>
+      <a href="../"><span data-i18n="zh">← 主页</span><span data-i18n="en">← Home</span></a>
+      &nbsp;·&nbsp;
+      <a href="#top"><span data-i18n="zh">返回顶部 ↑</span><span data-i18n="en">Top ↑</span></a>
+    </div>
+  </footer>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>callmejie6</title>
+<meta name="description" content="callmejie6 的个人主页：文章与项目。">
+<meta name="theme-color" content="#FFFFFF" id="meta-theme">
+<script>
+(() => {
+  const root = document.documentElement;
+  try {
+    const theme = localStorage.getItem('inkling-blog-theme');
+    const dark = theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'dark' : 'light';
+    document.getElementById('meta-theme').setAttribute('content', dark ? '#121316' : '#FFFFFF');
+    const lang = localStorage.getItem('inkling-blog-lang');
+    if (lang === 'en' || lang === 'zh') {
+      root.dataset.lang = lang;
+      root.lang = lang === 'en' ? 'en' : 'zh-CN';
+    }
+  } catch {
+    root.dataset.theme = 'light';
+  }
+})();
+</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body id="top">
+<div class="ar-page">
+
+  <header class="site-top">
+    <a class="site-name" href="./">callmejie6</a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="#about"><span data-i18n="zh">简介</span><span data-i18n="en">About</span></a>
+      <a href="#writing"><span data-i18n="zh">文章</span><span data-i18n="en">Writing</span></a>
+      <a href="#projects"><span data-i18n="zh">项目</span><span data-i18n="en">Projects</span></a>
+    </nav>
+    <div class="ar-controls">
+      <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+        <svg class="icon-moon" viewBox="0 0 18 18" aria-hidden="true"><path d="M14.8 11.1A6.1 6.1 0 0 1 6.9 3.2a6.1 6.1 0 1 0 7.9 7.9Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="3.6"/><path d="M9 1.5v2M9 14.5v2M1.5 9h2M14.5 9h2M3.7 3.7l1.4 1.4M12.9 12.9l1.4 1.4M14.3 3.7l-1.4 1.4M5.1 12.9l-1.4 1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span class="theme-label" data-i18n="zh">深色</span>
+        <span class="theme-label" data-i18n="en">Dark</span>
+      </button>
+      <div class="ar-lang" role="group" aria-label="Language">
+        <button type="button" data-set-lang="zh" aria-pressed="true">中文</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="home-intro" id="about">
+      <div class="intro-id">
+        <!-- EDIT 头像：换成 <img class="avatar" src="assets/avatar.jpg" alt="callmejie6"> -->
+        <span class="avatar" aria-hidden="true">C</span>
+        <h1>callmejie6</h1>
+      </div>
+      <!-- EDIT 简介：替换下面两段 -->
+      <p class="intro-bio" data-i18n="zh">个人简介待补充。这里放我写的文章和做过的项目。</p>
+      <p class="intro-bio" data-i18n="en">Bio to be added. This is where I keep my writing and the projects I have worked on.</p>
+      <ul class="intro-links">
+        <li><a href="https://github.com/callmejie6" target="_blank" rel="noopener">GitHub ↗</a></li>
+        <!-- EDIT 邮箱：去掉注释并填入地址 <li><a href="mailto:you@example.com">Email</a></li> -->
+      </ul>
+    </section>
+
+    <section class="home-sec" id="writing">
+      <h2><span data-i18n="zh">文章</span><span data-i18n="en">Writing</span></h2>
+      <!-- 新文章：复制一个 <li class="post"> 放到最上面 -->
+      <ol class="post-list">
+        <li class="post">
+          <time class="post-date" datetime="2026-12">2026.12</time>
+          <div>
+            <a class="post-title" href="https://callmejie6.github.io/inkling-mol-hybrid/">
+              <span data-i18n="zh">MoL-Hybrid-3：循环模型的深读题与浅解码</span>
+              <span data-i18n="en">MoL-Hybrid-3: Deep prefill and shallow decode for Inkling-2-Mini</span>
+            </a>
+            <p class="post-desc" data-i18n="zh">不改权重、不重训，把三轮 prefill 得到的深层缓存移到第一轮的槽位，让 Inkling-2-Mini 用一轮完成解码。长输出解码提速 2.19×，四组任务的命中数与原生三轮持平。</p>
+            <p class="post-desc" data-i18n="en">A zero-training cache transplant that lets Inkling-2-Mini prefill in three loop passes and decode in one. Long-output decoding runs 2.19× faster, with hit counts matching native three-pass inference on all four task suites.</p>
+            <p class="post-meta">
+              <span><span data-i18n="zh">项目博客</span><span data-i18n="en">Project blog</span></span>
+              <a href="https://github.com/callmejie6/inkling-mol-hybrid" target="_blank" rel="noopener"><span data-i18n="zh">代码</span><span data-i18n="en">Code</span> ↗</a>
+            </p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="home-sec" id="projects">
+      <h2><span data-i18n="zh">项目</span><span data-i18n="en">Projects</span></h2>
+      <ul class="post-list">
+        <li class="post proj">
+          <span class="post-date">Python</span>
+          <div>
+            <a class="post-title" href="https://github.com/callmejie6/inkling-mol-hybrid" target="_blank" rel="noopener">inkling-mol-hybrid</a>
+            <p class="post-desc" data-i18n="zh">Inkling-2-Mini 的零训练推理加速：三轮 prefill，移植 Pass 3 缓存，一轮解码。附带可选的置信度回退、单元测试，以及 TriviaQA / HotpotQA 基准脚本。</p>
+            <p class="post-desc" data-i18n="en">Zero-training inference acceleration for Inkling-2-Mini: three-pass prefill, a Pass 3 cache transplant, and one-pass decoding. Includes an optional confidence fallback, unit tests, and TriviaQA / HotpotQA benchmark scripts.</p>
+            <p class="post-meta">
+              <a href="https://github.com/callmejie6/inkling-mol-hybrid" target="_blank" rel="noopener">GitHub ↗</a>
+              <a href="https://callmejie6.github.io/inkling-mol-hybrid/"><span data-i18n="zh">文章</span><span data-i18n="en">Write-up</span></a>
+              <span>MIT</span>
+            </p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="ar-foot">
+    <span>© 2026 callmejie6</span>
+    <div>
+      <a href="https://github.com/callmejie6" target="_blank" rel="noopener">GitHub ↗</a>
+      &nbsp;·&nbsp;
+      <a href="#top"><span data-i18n="zh">返回顶部 ↑</span><span data-i18n="en">Top ↑</span></a>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
